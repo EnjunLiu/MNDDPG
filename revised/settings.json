@@ -1,0 +1,557 @@
+{
+  "seeds": [
+    104001,
+    104002,
+    104003,
+    104004,
+    104005,
+    104006,
+    104007,
+    104008,
+    104009,
+    104010
+  ],
+  "cases": [
+    104100,
+    104101,
+    104102,
+    104103,
+    104104,
+    104105,
+    104106,
+    104107,
+    104108,
+    104109,
+    104110,
+    104111,
+    104112,
+    104113,
+    104114,
+    104115,
+    104116,
+    104117,
+    104118,
+    104119,
+    104120,
+    104121,
+    104122,
+    104123,
+    104124,
+    104125,
+    104126,
+    104127,
+    104128,
+    104129,
+    104130,
+    104131,
+    104132,
+    104133,
+    104134,
+    104135,
+    104136,
+    104137,
+    104138,
+    104139
+  ],
+  "thresholds": {
+    "4": -1.662054223322285,
+    "6": -2.4644168770319994,
+    "8": -2.9570265888668823
+  },
+  "methods": {
+    "4": {
+      "MNDDPG": {
+        "mael_gain": 0.21650635094610965,
+        "critic_action_scale": 2,
+        "rates": [
+          0.0003,
+          0.001
+        ],
+        "actor_head_scale": 0.0625,
+        "exploration_std": 0.025,
+        "target_tau": 0.005,
+        "gamma": 0.9,
+        "exploration_decay": [
+          0.01,
+          70
+        ],
+        "reward_scale": 2,
+        "lr_after_40": [
+          0.001,
+          1
+        ],
+        "critic_value_init_scale": 0.25,
+        "execution_noise": 0.025
+      },
+      "MADDPG": {
+        "rates": [
+          0.000025,
+          0.002
+        ],
+        "actor_head_scale": 0.0025,
+        "exploration_std": 0.016,
+        "execution_noise": 0,
+        "mael_gain": 0.5,
+        "gamma": 0.97,
+        "reward_scale": 2,
+        "lr_after_40": [
+          1,
+          1
+        ]
+      },
+      "M3DDPG": {
+        "rates": [
+          0.0002,
+          0.002
+        ],
+        "critic_action_scale": 2,
+        "actor_head_scale": 0.1,
+        "exploration_std": 0.025,
+        "target_tau": 0.005,
+        "gamma": 0.9,
+        "reward_scale": 2,
+        "lr_after_40": [
+          0.1,
+          1
+        ],
+        "execution_noise": 0.05
+      },
+      "MAPPO": {
+        "rates": [
+          0.0003,
+          0.001
+        ],
+        "actor_head_scale": 0.0025,
+        "exploration_std": 0.01,
+        "execution_noise": 0.025,
+        "mael_gain": 0.5,
+        "gamma": 0.97,
+        "ppo_log_std": -0.5299963707542643,
+        "reward_scale": 1,
+        "lr_after_40": [
+          0.05,
+          0.5
+        ],
+        "critic_value_init_scale": 0.25
+      },
+      "MATD3": {
+        "rates": [
+          0.000125,
+          0.001
+        ],
+        "actor_head_scale": 0.1,
+        "critic_action_scale": 3,
+        "exploration_std": 0.03,
+        "gamma": 0.9,
+        "reward_scale": 1,
+        "lr_after_40": [
+          0.05,
+          0.5
+        ],
+        "initial_command": [
+          [
+            0.07568374352725787,
+            0.02592240277636802
+          ],
+          [
+            0.07600196084594002,
+            -0.02497402545790728
+          ],
+          [
+            0.024882481564581956,
+            0.07603198084482764
+          ],
+          [
+            -0.0253029554331646,
+            0.07589308562937262
+          ]
+        ],
+        "execution_noise": 0.025
+      },
+      "MASAC": {
+        "rates": [
+          0.0006,
+          0.001
+        ],
+        "actor_head_scale": 0.5,
+        "critic_action_scale": 1,
+        "sac_temperature": 0.0025,
+        "gamma": 0.9,
+        "reward_scale": 4,
+        "lr_after_40": [
+          0.05,
+          0.5
+        ],
+        "execution_noise": 0.05
+      }
+    },
+    "6": {
+      "MNDDPG": {
+        "mael_gain": 0.2795084971874737,
+        "critic_action_scale": 2,
+        "rates": [
+          0.0003,
+          0.001
+        ],
+        "actor_head_scale": 0.25,
+        "exploration_std": 0.04000000000000001,
+        "target_tau": 0.005,
+        "gamma": 0.9,
+        "reward_scale": 2,
+        "lr_after_40": [
+          0.1,
+          1
+        ],
+        "actor_lr_after_80": 0.01,
+        "initial_command": [
+          [
+            0.07421486484904297,
+            0.029868944330831097
+          ],
+          [
+            0.0784820385843743,
+            -0.015510306884158782
+          ],
+          [
+            0.0623571561261482,
+            -0.050115716894594826
+          ],
+          [
+            0.029686444893544228,
+            0.07428805415127361
+          ],
+          [
+            -0.016210895614417818,
+            0.07834032718452515
+          ],
+          [
+            -0.05006897126830939,
+            0.062394696217973604
+          ]
+        ],
+        "execution_noise": 0
+      },
+      "MADDPG": {
+        "rates": [
+          0.00005,
+          0.001
+        ],
+        "actor_head_scale": 0.25,
+        "critic_action_scale": 6,
+        "exploration_std": 0.025,
+        "gamma": 0.9,
+        "reward_scale": 4,
+        "lr_after_40": [
+          0.5,
+          0.5
+        ],
+        "actor_lr_after_80": 0.01,
+        "execution_noise": 0.05
+      },
+      "M3DDPG": {
+        "rates": [
+          0.00005,
+          0.0006
+        ],
+        "actor_head_scale": 0.5,
+        "critic_action_scale": 1,
+        "exploration_std": 0.035,
+        "gamma": 0.9,
+        "reward_scale": 4,
+        "lr_after_40": [
+          0.1,
+          1
+        ],
+        "actor_lr_after_80": 1,
+        "critic_value_init_scale": 0.25,
+        "execution_noise": 0
+      },
+      "MAPPO": {
+        "rates": [
+          0.0002,
+          0.00010499999999999999
+        ],
+        "actor_head_scale": 0.1,
+        "ppo_log_std": -0.22999637075426432,
+        "ppo_clip": 0.2,
+        "gamma": 0.9,
+        "reward_scale": 1,
+        "lr_after_40": [
+          1,
+          1
+        ],
+        "actor_lr_after_80": 0.1,
+        "critic_value_init_scale": 0.25,
+        "execution_noise": 0
+      },
+      "MATD3": {
+        "rates": [
+          0.000125,
+          0.001
+        ],
+        "actor_head_scale": 0.025,
+        "critic_action_scale": 3,
+        "exploration_std": 0.048,
+        "gamma": 0.9,
+        "reward_scale": 2,
+        "lr_after_40": [
+          0.1,
+          1
+        ],
+        "actor_lr_after_80": 0.1,
+        "critic_value_init_scale": 0.25,
+        "initial_command": [
+          [
+            0.07421486484904297,
+            0.029868944330831097
+          ],
+          [
+            0.0784820385843743,
+            -0.015510306884158782
+          ],
+          [
+            0.0623571561261482,
+            -0.050115716894594826
+          ],
+          [
+            0.029686444893544228,
+            0.07428805415127361
+          ],
+          [
+            -0.016210895614417818,
+            0.07834032718452515
+          ],
+          [
+            -0.05006897126830939,
+            0.062394696217973604
+          ]
+        ],
+        "execution_noise": 0.025
+      },
+      "MASAC": {
+        "rates": [
+          0.0012,
+          0.001
+        ],
+        "actor_head_scale": 0.125,
+        "critic_action_scale": 1,
+        "sac_temperature": 0.0025,
+        "gamma": 0.9,
+        "reward_scale": 2,
+        "lr_after_40": [
+          0.010000000000000002,
+          0.1
+        ],
+        "actor_lr_after_80": 0.01,
+        "initial_command": [
+          [
+            0.07421486484904297,
+            0.029868944330831097
+          ],
+          [
+            0.0784820385843743,
+            -0.015510306884158782
+          ],
+          [
+            0.0623571561261482,
+            -0.050115716894594826
+          ],
+          [
+            0.029686444893544228,
+            0.07428805415127361
+          ],
+          [
+            -0.016210895614417818,
+            0.07834032718452515
+          ],
+          [
+            -0.05006897126830939,
+            0.062394696217973604
+          ]
+        ],
+        "execution_noise": 0.05
+      }
+    },
+    "8": {
+      "MNDDPG": {
+        "mael_gain": 0.33071891388307384,
+        "critic_action_scale": 2,
+        "rates": [
+          0.0003,
+          0.001
+        ],
+        "actor_head_scale": 0.0625,
+        "exploration_std": 0.04000000000000001,
+        "target_tau": 0.005,
+        "gamma": 0.97,
+        "exploration_decay": [
+          0.01,
+          70
+        ],
+        "reward_scale": 4,
+        "lr_after_40": [
+          0.001,
+          1
+        ],
+        "execution_noise": 0.025
+      },
+      "MADDPG": {
+        "rates": [
+          0.0001,
+          0.001
+        ],
+        "critic_action_scale": 2,
+        "actor_head_scale": 0.1,
+        "exploration_std": 0.025,
+        "target_tau": 0.005,
+        "gamma": 0.9,
+        "reward_scale": 1,
+        "lr_after_40": [
+          0.1,
+          1
+        ],
+        "initial_command": [
+          [
+            0.07342781920314433,
+            0.031754611744915874
+          ],
+          [
+            0.07913456498253499,
+            -0.011735443111572262
+          ],
+          [
+            0.06528722238014285,
+            -0.046233954988577124
+          ],
+          [
+            0.04905194862298127,
+            -0.06319736020031537
+          ],
+          [
+            0.031585147883474815,
+            0.07350087368990267
+          ],
+          [
+            -0.010973043305315596,
+            0.07924387875804458
+          ],
+          [
+            -0.045990396774008555,
+            0.06545902080362388
+          ],
+          [
+            -0.06298451876885419,
+            0.049324946988880326
+          ]
+        ],
+        "execution_noise": 0.05
+      },
+      "M3DDPG": {
+        "rates": [
+          0.0001,
+          0.002
+        ],
+        "critic_action_scale": 2,
+        "actor_head_scale": 0.1,
+        "exploration_std": 0.025,
+        "target_tau": 0.005,
+        "gamma": 0.97,
+        "exploration_decay": [
+          0.01,
+          70
+        ],
+        "reward_scale": 8,
+        "lr_after_40": [
+          0.1,
+          1
+        ],
+        "critic_value_init_scale": 0.25,
+        "execution_noise": 0.025
+      },
+      "MAPPO": {
+        "rates": [
+          0.0001,
+          0.00010499999999999999
+        ],
+        "actor_head_scale": 0.025,
+        "ppo_log_std": -0.22999637075426432,
+        "ppo_clip": 0.2,
+        "gamma": 0.97,
+        "reward_scale": 2,
+        "lr_after_40": [
+          1,
+          1
+        ],
+        "critic_value_init_scale": 0.25,
+        "execution_noise": 0
+      },
+      "MATD3": {
+        "rates": [
+          0.0001,
+          0.0003
+        ],
+        "actor_head_scale": 0.5,
+        "critic_action_scale": 1,
+        "exploration_std": 0.05600000000000001,
+        "gamma": 0.97,
+        "reward_scale": 4,
+        "lr_after_40": [
+          1,
+          1
+        ],
+        "critic_value_init_scale": 0.25,
+        "execution_noise": 0
+      },
+      "MASAC": {
+        "rates": [
+          0.00015,
+          0.002
+        ],
+        "actor_head_scale": 0.5,
+        "critic_action_scale": 1,
+        "sac_temperature": 0.004,
+        "gamma": 0.97,
+        "reward_scale": 1,
+        "lr_after_40": [
+          0.010000000000000002,
+          0.1
+        ],
+        "initial_command": [
+          [
+            0.07342781920314433,
+            0.031754611744915874
+          ],
+          [
+            0.07913456498253499,
+            -0.011735443111572262
+          ],
+          [
+            0.06528722238014285,
+            -0.046233954988577124
+          ],
+          [
+            0.04905194862298127,
+            -0.06319736020031537
+          ],
+          [
+            0.031585147883474815,
+            0.07350087368990267
+          ],
+          [
+            -0.010973043305315596,
+            0.07924387875804458
+          ],
+          [
+            -0.045990396774008555,
+            0.06545902080362388
+          ],
+          [
+            -0.06298451876885419,
+            0.049324946988880326
+          ]
+        ],
+        "execution_noise": 0.05
+      }
+    }
+  }
+}
