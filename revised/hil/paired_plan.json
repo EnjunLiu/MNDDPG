@@ -1,0 +1,118 @@
+{
+  "seed": 762001,
+  "episode": 100,
+  "actors": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "period_s": 1,
+  "actuation_offset_s": 0.3,
+  "transitions": 25,
+  "starting_phases_s": [
+    3,
+    3.5,
+    4
+  ],
+  "onset": 10,
+  "window": 10,
+  "nominal_per_phase": 1,
+  "affected_asv": 0,
+  "xi": 0.95,
+  "lambda": 0.1,
+  "conditions": [
+    {
+      "key": "delay2",
+      "test": "Two-step delay",
+      "adjustment": "Prediction",
+      "delay": 2
+    },
+    {
+      "key": "delay5",
+      "test": "Five-step delay",
+      "adjustment": "Prediction",
+      "delay": 5
+    },
+    {
+      "key": "blind",
+      "test": "Sensing loss",
+      "adjustment": "Centroid guidance",
+      "delay": 0
+    },
+    {
+      "key": "node",
+      "test": "Node removal",
+      "adjustment": "Centroid guidance",
+      "delay": 0
+    }
+  ],
+  "score_samples": [
+    11,
+    20
+  ],
+  "primary": [
+    "tracking_distance",
+    "spacing_error"
+  ],
+  "secondary": [
+    "worst_target_distance",
+    "mean_separation",
+    "position_estimation_error"
+  ],
+  "design": "Four initial ASVs and two target references from the recorded Figure 20. All trials use the same four onboard actors, undelayed data and lambda=0.1 through update 9. During updates 10 to 19 either delay object positions, remove ASV 1 observations, or remove ASV 1 from control, visibility and scoring. A removed node stays absent. Sensing returns at update 20. Each pair switches only the adjustment under test. Delay trials keep lambda=0.1. Other trials use no delay. All pairs score the same ten post-update states 11 to 20.",
+  "summary": "Per-step mean and maximum over targets after finding each target's nearest active ASV. Average over the scoring window, then across the three phases. Spacing is absolute ordered-pair spacing error. Within each phase report 100*(off-on)/off for each measure before averaging, using sample SD. Three starting phases, not three training seeds.",
+  "order": "Alternate on-first and off-first across successive conditions and phases. Keep every completed trial. Only incomplete or invalid captures are repeated under the same assignment.",
+  "frame_cap": 20,
+  "frames_per_level": 660,
+  "figure20_asvs": [
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      -1
+    ]
+  ],
+  "table4_asvs": [
+    [
+      -2.5,
+      -1.5
+    ],
+    [
+      -2.5,
+      0
+    ],
+    [
+      -1.5,
+      -2.5
+    ],
+    [
+      0,
+      -2.5
+    ]
+  ],
+  "targets": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "origin": [
+    -20,
+    -20
+  ]
+}

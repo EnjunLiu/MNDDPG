@@ -8,20 +8,6 @@ def initial(n):
     return np.array(positions, dtype=np.float64)
 
 
-def layouts(n, cases):
-    m = n // 2
-    targets = [(0, k) for k in range(1, m//2+1)] + [(k, 0) for k in range(1, m//2+1)]
-    if m % 2:
-        targets.append((1, 1))
-    starts, positions = [], []
-    for case in cases:
-        rng = np.random.default_rng([n, case])
-        starts.append(initial(n) + rng.uniform(-.15, .15, (n, 2)))
-        first = np.asarray(targets) + rng.uniform(-.15, .15, (m, 2))
-        positions.append(first)
-    return np.stack(starts), np.repeat(np.stack(positions)[:, None], 31, axis=1)
-
-
 def norm(x):
     return np.linalg.norm(x, axis=-1)
 

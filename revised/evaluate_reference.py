@@ -5,12 +5,6 @@ from reference_env import advance_reactive_targets, executed, geometry, norm, ob
 from reference_networks import Actor, local_batch, unstack
 
 
-def load_policy(n, name, seeds, directory, episode=100):
-    actor = Actor([torch.Generator() for _ in range(len(seeds)*n)], name=="MAPPO", state_std=name=="MASAC")
-    actor.load_state_dict(torch.load(directory/f"actor_{episode:03d}.pt", map_location="cpu", weights_only=True))
-    return actor.eval()
-
-
 @torch.no_grad()
 def predict(actor, state, n):
     policies = actor.head.w.shape[0] // n
@@ -20,7 +14,7 @@ def predict(actor, state, n):
 
 def rollout(actor, n, name, speed=1., radius=1., delay=0, xi=0., sigma=0., fault="",
             *, case_ids, tracks, history_scale=1., command_update=1.,
-            centroid_gain=.1, normalize_positions=False):
+            reactive_targets=False, centroid_gain=.1, normalize_positions=False, initial_velocity=None):
     policies = actor.head.w.shape[0] // n
     cases = list(case_ids)*policies
     boats = np.tile(tracks[0],(policies,1,1))
@@ -32,6 +26,8 @@ def rollout(actor, n, name, speed=1., radius=1., delay=0, xi=0., sigma=0., fault
     flat = name not in ("all_off","norm_reward")
     history = [boats.copy()]
     valid_history, abs_history = [], []
+    if initial_velocity is not None:
+        initial_velocity = np.repeat(initial_velocity, len(case_ids), axis=0)
     prev = np.zeros_like(boats)
     noise = np.stack([np.random.default_rng([case,3]).standard_normal((30,n,2)) for case in cases])
     records = {k:[] for k in ("move","action_change","pair_error","reward","base","visible","active","distance","spacing_sum",
@@ -47,9 +43,12 @@ def rollout(actor, n, name, speed=1., radius=1., delay=0, xi=0., sigma=0., fault
         abs_history.append(rel+boats[:,:,None])
         valid_history.append(acquired)
         h = max(0,k-delay)
-        prev_h = max(0,h-1)
         visible = valid_history[h] & active[:,:,None]
-        measured = abs_history[h] + xi*(k-h)*(abs_history[h]-abs_history[prev_h])*valid_history[prev_h][...,None] - boats[:,:,None]
+        if h > 0:
+            velocity = (abs_history[h]-abs_history[h-1])*valid_history[h-1][...,None]
+        else:
+            velocity = initial_velocity if initial_velocity is not None else 0.
+        measured = abs_history[h] + xi*(k-h)*velocity - boats[:,:,None]
         obs = observe(measured / position_units,visible,history_scale * prev)
         policy_command = predict(actor,obs,n)
         if k and command_update != 1.:
@@ -62,7 +61,8 @@ def rollout(actor, n, name, speed=1., radius=1., delay=0, xi=0., sigma=0., fault
             _,base,_ = score(rel,valid,move,prev,radii,True)
         diff = norm(move-prev)
         boats = boats+move
-        paths[:,k+1] = advance_reactive_targets(paths[:,k], boats[:,active[0]], speed)
+        if reactive_targets:
+            paths[:,k+1] = advance_reactive_targets(paths[:,k], boats[:,active[0]], speed)
         history.append(boats.copy())
         post, post_valid = geometry(boats,paths[:,k+1],radii,active)
         distances = norm(boats[:,:,None]-paths[:,None,k+1])
@@ -83,10 +83,3 @@ def rollout(actor, n, name, speed=1., radius=1., delay=0, xi=0., sigma=0., fault
     data["positions"] = np.stack(history,axis=1)
     data["reference_positions"] = paths
     return data
-
-
-def tracking_errors(record):
-    b, target = record["positions"][:, 1:], record["reference_positions"][:, 1:]
-    gap = np.linalg.norm(b[:, :, :, None] - target[:, :, None], axis=-1)
-    return (gap.min(axis=3).mean(axis=(1,2)), np.linalg.norm(b.mean(axis=2)-target.mean(axis=2),axis=-1).mean(axis=1),
-            gap.min(axis=2).mean(axis=(1,2)))

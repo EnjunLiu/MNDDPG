@@ -1,0 +1,6 @@
+# Python 3.13. The training workstation uses torch 2.8.0+cu129.
+numpy==2.3.1
+scipy==1.16.3
+matplotlib==3.11.2
+PyMuPDF==1.28.2
+torch==2.8.0

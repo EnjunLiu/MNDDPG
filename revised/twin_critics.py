@@ -14,14 +14,43 @@ def soft_action(actor, state, noise):
     return .1 * z.tanh(), (log_normal - log_jacobian).sum(-1)
 
 
-def update_critics(next_actor, critics, targets, optimizers, log_alpha, data, gamma=.9):
+def matd3_delay(method, policy_delay=None):
+    """Number of critic updates per policy and target network update."""
+    if policy_delay is None:
+        return 2 if method == "MATD3" else 1
+    if method != "MATD3" or type(policy_delay) is not int or policy_delay < 1:
+        raise ValueError("policy_delay must be a positive integer specific to MATD3")
+    return policy_delay
+
+
+def matd3_smoothing(method, target_noise_std=None, target_noise_clip=None):
+    for name, val in (("target_noise_std", target_noise_std), ("target_noise_clip", target_noise_clip)):
+        if val is not None and (method != "MATD3" or not math.isfinite(val) or val < 0.):
+            raise ValueError(f"{name} must be finite, nonnegative and specific to MATD3")
+    return (.02 if target_noise_std is None else target_noise_std,
+            .05 if target_noise_clip is None else target_noise_clip)
+
+
+def update_critics(next_actor, critics, targets, optimizers, log_alpha, data, gamma=.9, *,
+                   target_noise_std=.02, target_noise_clip=.05, smoothing_counts=None):
     state, command, reward, next_state, noise = data
     n = state.size(2)
     with torch.no_grad():
         obs = local_batch(next_state)
         eps = local_batch(noise)
         if log_alpha is None:
-            action = (.1 * next_actor(obs).tanh() + (.02 * eps).clamp(-.05, .05)).clamp(-.1, .1)
+            smooth = (target_noise_std * eps).clamp(-target_noise_clip, target_noise_clip)
+            target_command = .1 * next_actor(obs).tanh()
+            action = (target_command + smooth).clamp(-.1, .1)
+            if smoothing_counts is not None:
+                # Before joint_batch duplicates actions for the different critics.
+                # Count per training seed. No extra draws, gradients or host synchronization.
+                def count(v):
+                    return v.reshape(smoothing_counts.shape[0], -1).sum(1)
+                smoothing_counts[:,0].add_(action.numel() // smoothing_counts.shape[0])
+                smoothing_counts[:,1].add_(count(smooth.abs() >= target_noise_clip))
+                smoothing_counts[:,2].add_(count(action.abs() >= .1))
+                smoothing_counts[:,3].add_(count((action.abs() >= .1).all(-1)))
         else:
             action, log_prob = soft_action(next_actor, obs, eps)
         next_joint = joint_batch(next_state)
